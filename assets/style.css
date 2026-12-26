@@ -147,3 +147,8 @@ footer .fnote{max-width:52ch}
 .note b{color:var(--ink)}
 .skip{position:absolute;inset-inline-start:-9999px}
 .skip:focus{inset-inline-start:12px;top:12px;background:var(--card);padding:8px 14px;border-radius:10px;z-index:50}
+
+#monthtable{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+#monthtable table{min-width:640px}
+.tablewrap table{min-width:520px}
+@media(max-width:560px){.nav a:nth-child(2){display:none}}

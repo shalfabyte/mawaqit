@@ -126,7 +126,7 @@
         PRAYERS.map(function (p) { return '<td>' + h12(t[p.key]).text + '</td>'; }).join('') +
         '</tr>';
     }
-    host.innerHTML = '<table><thead><tr><th>اليوم</th><th>التاريخ</th>' + PRAYERS.map(function (p) { return '<th>' + p.ar + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+    host.innerHTML = '<div class="tablewrap"><table><thead><tr><th>اليوم</th><th>التاريخ</th>' + PRAYERS.map(function (p) { return '<th>' + p.ar + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   function shiftMonth(delta) {
     if (!view) { var n = new Date(); view = { y: n.getFullYear(), m: n.getMonth() }; }
