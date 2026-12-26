@@ -152,3 +152,5 @@ footer .fnote{max-width:52ch}
 #monthtable table{min-width:640px}
 .tablewrap table{min-width:520px}
 @media(max-width:560px){.nav a:nth-child(2){display:none}}
+.citycard .ct{flex-wrap:wrap;gap:8px 14px;font-size:.82rem}
+.citycard .ct b{white-space:nowrap}
