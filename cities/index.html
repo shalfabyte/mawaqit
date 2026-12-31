@@ -337,6 +337,44 @@
 </div></footer>
 <script src="../assets/adhan.min.js" defer></script>
 <script src="../assets/app.js" defer></script>
+<script>
+/* يحدّث تاريخ اليوم والهجري ومواقيت الفجر والمغرب في كل بطاقة مدينة عند فتح الصفحة */
+(function(){
+  if(!window.adhan) return;
+  var TZ='Africa/Cairo';
+  var AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var AR_D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var C={"6th-of-october":[29.9723,30.9409],"abu-kebir":[30.7256,31.6717],"ain-sokhna":[29.6396,32.3057],"alexandria":[31.1992,29.8952],"arish":[31.1236,33.7984],"aswan":[24.0911,32.8973],"asyut":[27.1833,31.1854],"badr":[30.1361,31.7158],"banha":[30.4625,31.1841],"beni-suef":[29.073,31.0983],"bilbeis":[30.4192,31.5736],"cairo":[30.0444,31.2357],"dahab":[28.4964,34.5146],"damanhur":[31.0375,30.4711],"damietta":[31.4167,31.8214],"desouk":[31.1333,30.6472],"edfu":[24.9778,32.8747],"el-alamein":[30.8339,28.9493],"el-mahalla-el-kubra":[30.9724,31.1683],"el-obour":[30.2272,31.4672],"el-qanater":[30.1917,31.1333],"el-quseir":[26.1042,34.2811],"el-saff":[29.5667,31.2833],"el-tor":[28.2417,33.6222],"fayoum":[29.3074,30.84],"giza":[29.9871,31.2118],"hurghada":[27.2226,33.8307],"ismailia":[30.6044,32.2771],"kafr-el-dawwar":[31.1339,30.1295],"kafr-el-sheikh":[31.3815,30.8514],"kharga":[25.4523,30.5416],"luxor":[25.7021,32.6472],"mallawi":[27.7333,30.8417],"mansoura":[31.0408,31.3581],"marsa-alam":[25.07,34.8938],"marsa-matruh":[31.3529,27.2395],"menouf":[30.4647,30.9317],"minya":[28.2125,30.9124],"port-said":[31.2632,32.3055],"qena":[26.2408,32.9084],"ras-el-bar":[31.5126,31.8333],"ras-ghareb":[28.3597,33.0781],"safaga":[26.7292,33.9367],"sallum":[31.5539,25.1575],"samannud":[30.9622,31.2417],"sharm-el-sheikh":[27.8644,34.2954],"shebin-el-kom":[30.5545,31.0098],"sheikh-zayed":[30.0483,30.9832],"shubra-el-kheima":[30.1286,31.2422],"siwa":[29.2032,25.5195],"sohag":[26.7625,32.091],"suez":[29.9745,32.5371],"tanta":[30.7834,30.9983],"zagazig":[30.5853,31.5035],"zefta":[30.7142,31.2442]};
+  function h12(d){
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
+    var s=f.format(d).split(':'),h=Number(s[0])%24,m=String(Number(s[1])).padStart(2,'0');
+    var suf=h<12?'ص':'م',hh=h%12===0?12:h%12;
+    return hh+':'+m+' '+suf;
+  }
+  function todayLine(d){
+    var wd=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short'}).format(d);
+    var idx=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
+    var g=function(t){return p.filter(function(x){return x.type===t;})[0].value;};
+    return AR_D[idx]+' '+g('day')+' '+AR_M[Number(g('month'))-1]+' '+g('year');
+  }
+  function hijri(d){
+    try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ'; }catch(e){ return ''; }
+  }
+  var now=new Date();
+  var td=document.querySelector('[data-today]'); if(td) td.textContent=todayLine(now);
+  var hj=document.querySelector('[data-hijri]'); if(hj) hj.textContent=hijri(now);
+  var cards=document.querySelectorAll('a.citycard');
+  for(var i=0;i<cards.length;i++){
+    var a=cards[i], m=/\/prayer\/([^\/]+)\//.exec(a.getAttribute('href')||'');
+    if(!m) continue;
+    var c=C[m[1]]; if(!c) continue;
+    var pt=new window.adhan.PrayerTimes(new window.adhan.Coordinates(c[0],c[1]),now,window.adhan.CalculationMethod.Egyptian(),window.adhan.Madhab.Shafi);
+    var bs=a.querySelectorAll('.ct b');
+    if(bs.length>=2){ bs[0].textContent=h12(pt.fajr); bs[1].textContent=h12(pt.maghrib); }
+  }
+})();
+</script>
 </body>
 </html>
 
