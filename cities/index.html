@@ -360,7 +360,7 @@
     return AR_D[idx]+' '+g('day')+' '+AR_M[Number(g('month'))-1]+' '+g('year');
   }
   function hijri(d){
-    try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ'; }catch(e){ return ''; }
+    try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e){ return ''; }
   }
   var now=new Date();
   var td=document.querySelector('[data-today]'); if(td) td.textContent=todayLine(now);
