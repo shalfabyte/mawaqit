@@ -340,6 +340,7 @@
 <script>
 /* يحدّث تاريخ اليوم والهجري ومواقيت الفجر والمغرب في كل بطاقة مدينة عند فتح الصفحة */
 (function(){
+  function run(){
   if(!window.adhan) return;
   var TZ='Africa/Cairo';
   var AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -373,6 +374,8 @@
     var bs=a.querySelectorAll('.ct b');
     if(bs.length>=2){ bs[0].textContent=h12(pt.fajr); bs[1].textContent=h12(pt.maghrib); }
   }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
 })();
 </script>
 </body>
