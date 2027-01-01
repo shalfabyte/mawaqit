@@ -84,6 +84,10 @@
     for (var k = 0; k < hd.length; k++) hd[k].textContent = hijriText(now);
     var dl = document.querySelectorAll('[data-today]');
     for (var j = 0; j < dl.length; j++) dl[j].textContent = todayLine(now);
+    var up = document.querySelectorAll('.updated');
+    for (var u = 0; u < up.length; u++) {
+      if (up[u].textContent.indexOf('آخر تحديث') > -1) up[u].textContent = 'آخر تحديث للصفحة: ' + todayLine(now);
+    }
   }
 
   var timer = null, target = null, targetName = '';
