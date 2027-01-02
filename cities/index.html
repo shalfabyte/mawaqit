@@ -365,6 +365,7 @@
   var now=new Date();
   var td=document.querySelector('[data-today]'); if(td) td.textContent=todayLine(now);
   var hj=document.querySelector('[data-hijri]'); if(hj) hj.textContent=hijri(now);
+  var up=document.querySelector('.updated'); if(up) up.textContent='آخر تحديث للصفحة: '+todayLine(now);
   var cards=document.querySelectorAll('a.citycard');
   for(var i=0;i<cards.length;i++){
     var a=cards[i], m=/\/prayer\/([^\/]+)\//.exec(a.getAttribute('href')||'');
